@@ -1,0 +1,102 @@
+/* === Font tiếng Lào hiện đại + serif cho tiêu đề === */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700;800&family=Noto+Serif+Lao:wght@500;700&display=swap');
+@tailwind base;        /* Reset + base style của Tailwind */
+@tailwind components;  /* Lớp class theo component */
+@tailwind utilities;   /* Class tiện ích (m-2, p-4, ...) */
+
+/* Font Saysettha OT nếu máy có sẵn, fallback Noto Sans Lao */
+@font-face {
+  font-family: 'Saysettha OT';
+  src: local('Saysettha OT'), local('Saysettha-OT');
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    /* ====== Bảng màu: Đỏ mận sang trọng (Premium Red) ====== */
+    /* Tất cả màu lưu dạng HSL để Tailwind đọc qua hsl(var(--xxx)) */
+    --background: 0 0% 99%;             /* Nền trang: trắng ánh xám nhẹ */
+    --foreground: 350 30% 10%;          /* Chữ chính: xám đen pha chút đỏ */
+
+    --card: 0 0% 100%;                  /* Nền card: trắng tinh */
+    --card-foreground: 350 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 350 30% 10%;
+
+    --primary: 348 83% 47%;             /* Đỏ nhung (Crimson Red) chủ đạo */
+    --primary-foreground: 0 0% 100%;    /* Chữ trên nền đỏ: trắng */
+    --primary-glow: 348 83% 55%;        /* Đỏ sáng hơn cho hiệu ứng glow */
+
+    --secondary: 350 20% 95%;           /* Nền phụ đỏ rất nhạt */
+    --secondary-foreground: 350 30% 15%;
+
+    --muted: 350 15% 95%;
+    --muted-foreground: 350 12% 42%;    /* Chữ phụ xám đỏ */
+
+    --accent: 24 95% 60%;               /* Nhấn cam san hô (sale, badge) */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 350 15% 90%;              /* Viền đỏ xám nhạt */
+    --input: 350 15% 90%;
+    --ring: 348 83% 47%;                /* Vòng focus màu đỏ chủ đạo */
+
+    --radius: 1rem;                     /* Bo góc 16px — mềm mại */
+
+    /* Gradient nhiều sắc — tạo cảm giác sống động */
+    --gradient-hero: linear-gradient(135deg, hsl(350 60% 95%), hsl(0 70% 92%) 50%, hsl(45 95% 92%));
+    --gradient-primary: linear-gradient(135deg, hsl(348 83% 47%), hsl(355 85% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(24 95% 60%), hsl(340 85% 62%));
+    --gradient-rainbow: linear-gradient(90deg, hsl(348 83% 47%), hsl(190 80% 55%), hsl(45 95% 60%), hsl(340 85% 62%));
+
+    /* Bóng đổ tone đỏ nhẹ */
+    --shadow-soft: 0 4px 16px -6px hsl(348 50% 30% / 0.12);
+    --shadow-elevated: 0 20px 50px -20px hsl(348 60% 30% / 0.28);
+    --shadow-glow: 0 0 40px hsl(348 83% 55% / 0.35);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Sidebar admin: gradient đỏ đậm */
+    --sidebar-background: 350 50% 18%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 348 83% 55%;
+    --sidebar-primary-foreground: 350 50% 12%;
+    --sidebar-accent: 350 40% 25%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 350 30% 28%;
+    --sidebar-ring: 348 83% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }                                /* Mọi phần tử dùng màu border từ theme */
+  html, body {
+    font-family: 'Saysettha OT', 'Noto Sans Lao', system-ui, sans-serif;  /* Ưu tiên font Lào */
+    @apply bg-background text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Saysettha OT', 'Noto Serif Lao', 'Noto Sans Lao', serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  /* Các utility class dùng chung */
+  .gradient-hero    { background: var(--gradient-hero); }
+  .gradient-primary { background: var(--gradient-primary); }
+  .gradient-accent  { background: var(--gradient-accent); }
+  .gradient-rainbow { background: var(--gradient-rainbow); }
+  .shadow-soft      { box-shadow: var(--shadow-soft); }
+  .shadow-elevated  { box-shadow: var(--shadow-elevated); }
+  .shadow-glow      { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: var(--transition-smooth); }
+  /* Văn bản gradient (dùng cho tiêu đề lớn) */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
